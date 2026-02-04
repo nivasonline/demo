@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div>
+          <p class="eyebrow">Personal finance</p>
+          <h1>Expense Tracker</h1>
+          <p class="subtitle">
+            Track spending, visualize categories, and stay on top of your budget in one
+            place.
+          </p>
+        </div>
+        <div class="budget-card">
+          <div>
+            <p class="label">Monthly budget</p>
+            <p id="budgetDisplay" class="value">$0.00</p>
+          </div>
+          <button id="editBudget" class="ghost">Edit</button>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>Add new expense</h2>
+          <form id="expenseForm" class="form">
+            <label>
+              Description
+              <input type="text" name="description" placeholder="Groceries" required />
+            </label>
+            <label>
+              Amount
+              <input
+                type="number"
+                name="amount"
+                min="0"
+                step="0.01"
+                placeholder="45.90"
+                required
+              />
+            </label>
+            <label>
+              Category
+              <select name="category" required>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Housing">Housing</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              Date
+              <input type="date" name="date" required />
+            </label>
+            <label>
+              Payment
+              <select name="payment" required>
+                <option value="Card">Card</option>
+                <option value="Cash">Cash</option>
+                <option value="Transfer">Transfer</option>
+                <option value="Wallet">Wallet</option>
+              </select>
+            </label>
+            <label>
+              Notes
+              <textarea name="notes" rows="3" placeholder="Optional notes"></textarea>
+            </label>
+            <button type="submit" class="primary">Add expense</button>
+          </form>
+        </div>
+
+        <div class="panel summary">
+          <div class="summary__header">
+            <h2>Spending overview</h2>
+            <div class="summary__actions">
+              <button id="seedData" class="ghost">Add sample data</button>
+              <button id="clearAll" class="danger">Clear all</button>
+            </div>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <p class="label">Total spend</p>
+              <p id="totalSpend" class="value">$0.00</p>
+              <p id="transactionCount" class="helper">0 transactions</p>
+            </div>
+            <div class="card">
+              <p class="label">Remaining budget</p>
+              <p id="remainingBudget" class="value">$0.00</p>
+              <p id="budgetStatus" class="helper">Set a budget</p>
+            </div>
+            <div class="card">
+              <p class="label">Top category</p>
+              <p id="topCategory" class="value">-</p>
+              <p id="topCategoryAmount" class="helper">$0.00</p>
+            </div>
+          </div>
+          <div class="chart">
+            <canvas id="categoryChart" width="600" height="280"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="filters">
+          <div>
+            <h2>Expenses</h2>
+            <p class="subtitle">Search, filter, and export your records.</p>
+          </div>
+          <div class="filters__controls">
+            <label>
+              Month
+              <input type="month" id="monthFilter" />
+            </label>
+            <label>
+              Category
+              <select id="categoryFilter">
+                <option value="">All categories</option>
+              </select>
+            </label>
+            <label>
+              Search
+              <input type="search" id="searchFilter" placeholder="Description or notes" />
+            </label>
+            <button id="exportCsv" class="ghost">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table">
+          <div class="table__row table__header">
+            <span>Date</span>
+            <span>Description</span>
+            <span>Category</span>
+            <span>Payment</span>
+            <span class="amount">Amount</span>
+            <span>Actions</span>
+          </div>
+          <div id="expenseTable" class="table__body"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="budgetModal" class="modal" aria-hidden="true">
+      <div class="modal__content">
+        <h3>Set monthly budget</h3>
+        <p class="subtitle">Update your target budget for the selected month.</p>
+        <label>
+          Budget amount
+          <input type="number" id="budgetInput" min="0" step="0.01" />
+        </label>
+        <div class="modal__actions">
+          <button id="closeBudget" class="ghost">Cancel</button>
+          <button id="saveBudget" class="primary">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
